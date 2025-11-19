@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Instituto Diniz - Atendimento médico humanizado, materiais informativos, agendamento de consultas e muito mais." />
+  <title>Instituto Diniz - Home</title>
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/estilo.css" />
+  <link rel="stylesheet" href="acessibilidade/contraste.css" />
+  
+  <!-- Ícone -->
+  <link rel="icon" href="https://cdn.pixabay.com/photo/2017/05/15/23/47/stethoscope-icon-2316460_960_720.png" type="image/x-icon" />
+  
+  <style>
+    /* Estilos para o formulário de agendamento */
+    .appointment-container {
+      background-color: #f8f9fa;
+      border-radius: 8px;
+      padding: 30px;
+      margin: 20px 0;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .appointment-title {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+    
+    .appointment-form .form-group {
+      margin-bottom: 15px;
+    }
+    
+    .appointment-form label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+    
+    .appointment-form select,
+    .appointment-form input,
+    .appointment-form button {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 16px;
+      transition: all 0.3s;
+      box-sizing: border-box;
+    }
+    
+    .appointment-form button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    
+    .appointment-form button:hover {
+      background-color: #2980b9;
+    }
+    
+    .confirmation-message {
+      background-color: #d4edda;
+      color: #155724;
+      padding: 10px;
+      border-radius: 4px;
+      margin-top: 10px;
+      display: none;
+    }
+    
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    
+    .calendar-day {
+      text-align: center;
+      padding: 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    
+    .calendar-day:hover {
+      background-color: #eee;
+    }
+    
+    .calendar-day.selected {
+      background-color: #3498db;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="index.html" aria-label="Ir para a página inicial do Instituto Diniz">
+        <img src="C:\Users\labja\OneDrive\Documentos\Miguel 3ºEMTI\profª. Seomara\Lab. Programação web 2\clinica_diniz_fundo_redondo.png" alt="Logo do Instituto Diniz" class="logo" />
+      </a>
+
+      <nav class="main-nav" aria-label="Menu principal">
+        <ul class="menu">
+          <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+          <li><a href="materiais.html">Especialidade</a></li>
+          <li><a href="quem_somos.html">Quem Somos</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="admin/login.html">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- Banner -->
+    <section class="banner" aria-label="Imagem ilustrativa do Instituto Diniz">
+      <img src="C:\Users\labja\OneDrive\Documentos\Miguel 3ºEMTI\profª. Seomara\Lab. Programação web 2\Clínica médica Diniz\img\Canada_Parks_Mountains_Lake_Scenery_Banff_Clouds_621914_1280x635.jpg" alt="Consultório Médico do Instituto Diniz" loading="lazy" />
+    </section>
+
+    <!-- Marcar Consulta -->
+    <section class="marcar-consulta container" aria-labelledby="titulo-marcar-consulta">
+      <h2 id="titulo-marcar-consulta">Marcar Consulta</h2>
+      <ul class="botoes">
+        <li><a href="materiais.html#valores" class="btn">Valores</a></li>
+        <li><a href="materiais.html#especialidades" class="btn">Especialidades</a></li>
+      </ul>
+
+      <!-- Formulário de Agendamento -->
+      <div class="appointment-container">
+        <h3 class="appointment-title">Agendar Consulta</h3>
+        <form class="appointment-form" id="appointmentForm">
+          <div class="form-group">
+            <label for="specialty">Especialidade Médica</label>
+            <select id="specialty" required>
+              <option value="">Selecione uma especialidade</option>
+              <option value="clinico-geral">Clínico Geral</option>
+              <option value="cardiologia">Cardiologia</option>
+              <option value="pediatria">Pediatria</option>
+              <option value="ortopedia">Ortopedia</option>
+              <option value="ginecologia">Ginecologia</option>
+              <option value="dermatologia">Dermatologia</option>
+              <option value="endocrinologia">Endocrinologia</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Selecione uma data</label>
+            <div id="calendar"></div>
+          </div>
+          
+          <div class="form-group">
+            <label>Horários Disponíveis</label>
+            <div id="timeSlots">
+              <!-- Horários serão gerados dinamicamente -->
+            </div>
+          </div>
+          
+          <button type="submit">Confirmar Agendamento</button>
+          <div class="confirmation-message" id="confirmationMessage">
+            Consulta agendada com sucesso!
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Quem Somos -->
+    <section class="quem-somos container" aria-labelledby="titulo-quem-somos">
+      <h2 id="titulo-quem-somos">Quem Somos</h2>
+      <ul class="botoes">
+        <li><a href="sobre.html#profissionais" class="btn">Profissionais</a></li>
+        <li><a href="sobre.html#especialidades" class="btn">Especialidades</a></li>
+      </ul>
+    </section>
+
+    <!-- Prontuário Online -->
+    <section class="prontuario-online container" aria-labelledby="titulo-prontuario-online">
+      <h2 id="titulo-prontuario-online">Prontuário Online</h2>
+      <ul class="botoes">
+        <li><span class="btn disabled" aria-disabled="true">Histórico do paciente</span></li>
+        <li><span class="btn disabled" aria-disabled="true">Últimos diagnósticos e medicações</span></li>
+      </ul>
+      <p><small>Área em desenvolvimento</small></p>
+    </section>
+
+    <!-- Agenda de Consultas -->
+    <section class="agenda-consultas container" aria-labelledby="titulo-agenda-consultas">
+      <h2 id="titulo-agenda-consultas">Agenda de Consultas</h2>
+      <ul class="botoes">
+        <li><span class="btn disabled" aria-disabled="true">Dias disponíveis</span></li>
+        <li><span class="btn disabled" aria-disabled="true">Horários disponíveis</span></li>
+      </ul>
+      <p><small>Área em desenvolvimento</small></p>
+    </section>
+
+    <!-- Contato -->
+    <section class="contato container" aria-labelledby="titulo-contato">
+      <h2 id="titulo-contato">Contato</h2>
+      <ul class="botoes">
+        <li><a href="https://wa.me/5511999999999" class="btn" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        <li><a href="tel:+5511999999999" class="btn">Telefone fixo</a></li>
+        <li><a href="mailto:contato@institutodiniz.com.br" class="btn">E-mail</a></li>
+      </ul>
+    </section>
+
+    <!-- Localização -->
+    <section class="localizacao container" aria-labelledby="titulo-localizacao">
+      <h2 id="titulo-localizacao">Localização</h2>
+      <address>
+        Rua Exemplo, 123, Bairro Centro<br>
+        Cidade - Estado, CEP 00000-000<br />
+        <a href="materiais.html#especialidades" class="btn">Ver Especialidades</a>
+      </address>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <small>&copy; 2024 Instituto Diniz. Todos os direitos reservados.</small>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/script.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const calendarEl = document.getElementById('calendar');
+      const timeSlotsEl = document.getElementById('timeSlots');
+      const appointmentForm = document.getElementById('appointmentForm');
+      const confirmationMessage = document.getElementById('confirmationMessage');
+      
+      let selectedDate = null;
+      let selectedTime = null;
+      
+      // Gerar calendário
+      function generateCalendar(year, month) {
+        const firstDay = new Date(year, month, 1);
+        const lastDay = new Date(year, month + 1, 0);
+        const daysInMonth = lastDay.getDate();
+        const startingDay = firstDay.getDay();
+        
+        const today = new Date();
+        const currentYear = today.getFullYear();
+        const currentMonth = today.getMonth();
+        const currentDate = today.getDate();
+        
+        let calendarHTML = `
+          <div class="calendar-header">
+            <button class="calendar-nav" id="prevMonth">◀</button>
+            <h3>${month + 1}/${year}</h3>
+            <button class="calendar-nav" id="nextMonth">▶</button>
+          </div>
+          <div class="calendar-grid">
+        `;
+        
+        // Dias vazios no início do mês
+        for (let i = 0; i < startingDay; i++) {
+          calendarHTML += '<div class="calendar-day disabled"></div>';
+        }
+        
+        // Dias do mês
+        for (let day = 1; day <= daysInMonth; day++) {
+          const isToday = year === currentYear && month === currentMonth && day === currentDate;
+          const dayClass = isToday ? 'calendar-day today' : 'calendar-day';
+          calendarHTML += `<div class="${dayClass}" data-day="${day}">${day}</div>`;
+        }
+        
+        calendarHTML += '</div>';
+        calendarEl.innerHTML = calendarHTML;
+        
+        // Adicionar listeners de navegação
+        document.getElementById('prevMonth').addEventListener('click', () => {
+          const prevMonth = month === 0 ? 11 : month - 1;
+          const prevYear = month === 0 ? year - 1 : year;
+          generateCalendar(prevYear, prevMonth);
+        });
+        
+        document.getElementById('nextMonth').addEventListener('click', () => {
+          const nextMonth = month === 11 ? 0 : month + 1;
+          const nextYear = month === 11 ? year + 1 : year;
+          generateCalendar(nextYear, nextMonth);
+        });
+        
+        // Selecionar dia
+        document.querySelectorAll('.calendar-day:not(.disabled)').forEach(dayEl => {
+          dayEl.addEventListener('click', () => {
+            // Remover seleção anterior
+            document.querySelectorAll('.calendar-day.selected').forEach(el => {
+              el.classList.remove('selected');
+            });
+            
+            // Adicionar nova seleção
+            dayEl.classList.add('selected');
+            
+            // Atualizar data selecionada
+            const day = dayEl.getAttribute('data-day');
+            selectedDate = new Date(year, month, day);
+            
+            // Gerar horários disponíveis
+            generateTimeSlots();
+          });
+        });
+      }
+      
+      // Gerar horários disponíveis
+      function generateTimeSlots() {
+        if (!selectedDate) return;
+        
+        // Limpar horários anteriores
+        timeSlotsEl.innerHTML = '';
+        selectedTime = null;
+        
+        // Horários disponíveis (simulação)
+        const availableTimes = [
+          '08:00', '09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00'
+        ];
+        
+        availableTimes.forEach(time => {
+          const timeSlot = document.createElement('div');
+          timeSlot.className = 'calendar-day';
+          timeSlot.textContent = time;
+          timeSlot.setAttribute('data-time', time);
+          
+          timeSlot.addEventListener('click', () => {
+            // Remover seleção anterior
+            document.querySelectorAll('.calendar-day.selected').forEach(el => {
+              el.classList.remove('selected');
+            });
+            
+            // Adicionar nova seleção
+            timeSlot.classList.add('selected');
+            selectedTime = time;
+          });
+          
+          timeSlotsEl.appendChild(timeSlot);
+        });
+      }
+      
+      // Submeter formulário
+      appointmentForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const specialty = document.getElementById('specialty').value;
+        
+        if (!specialty) {
+          alert('Por favor selecione uma especialidade médica');
+          return;
+        }
+        
+        if (!selectedDate) {
+          alert('Por favor selecione uma data');
+          return;
+        }
+        
+        if (!selectedTime) {
+          alert('Por favor selecione um horário');
+          return;
+        }
+        
+        // Simulação de envio para o servidor
+        console.log('Agendamento registrado:', {
+          specialty: specialty,
+          date: selectedDate,
+          time: selectedTime
+        });
+        
+        // Exibir mensagem de confirmação
+        confirmationMessage.style.display = 'block';
+        
+        // Limpar formulário após 3 segundos
+        setTimeout(() => {
+          confirmationMessage.style.display = 'none';
+          document.getElementById('specialty').value = '';
+          
+          // Lidar com seleção de dia e horário
+          document.querySelectorAll('.calendar-day.selected').forEach(el => {
+            el.classList.remove('selected');
+          });
+          
+          selectedDate = null;
+          selectedTime = null;
+          timeSlotsEl.innerHTML = '';
+        }, 3000);
+      });
+      
+      // Inicializar calendário com o mês atual
+      const today = new Date();
+      generateCalendar(today.getFullYear(), today.getMonth());
+    });
+  </script>
+</body>
+</html>

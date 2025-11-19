@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - Clínica Diniz</title>
+  <style>
+    /* Reset básico */
+    * {
+      box-sizing: border-box;
+    }
+
+
+   body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #daf1ef;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  color: #333;
+}
+
+
+
+
+    .login-container {
+      background: #fff;
+      padding: 3rem 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      width: 360px;
+      text-align: center;
+    }
+
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #207f7f;
+      margin-bottom: 1.5rem;
+      font-family: 'Arial Black', Arial, sans-serif;
+    }
+
+
+    h2 {
+      margin-bottom: 2rem;
+      font-weight: 600;
+      color: #205757;
+    }
+
+
+    label {
+      display: block;
+      text-align: left;
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+      color: #205757;
+      font-size: 0.95rem;
+    }
+
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 1.25rem;
+      border: 2px solid #50e3c2;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      border-color: #207f7f;
+      outline: none;
+      box-shadow: 0 0 5px #207f7f;
+    }
+
+
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #207f7f;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+
+    button:hover {
+      background-color: #145151;
+    }
+
+
+    .forgot-password {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      text-align: right;
+    }
+
+
+    .forgot-password a {
+      color: #207f7f;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+
+    .forgot-password a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="logo">Clínica Diniz</div>
+    <h2>Entrar na sua conta</h2>
+    <form action="/login" method="POST">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+     
+      <label for="password">Senha</label>
+      <input type="password" id="password" name="password" placeholder="********" required />
+     
+      <div class="forgot-password">
+        <a href="#">Esqueceu a senha?</a>
+      </div>
+     
+      <button type="submit">Entrar</button>
+    </form>
+  </div>
+</body>
+</html>
+
+
+

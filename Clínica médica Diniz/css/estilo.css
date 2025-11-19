@@ -1,0 +1,220 @@
+/* ===== RESET E BASE ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+.logo {
+  width: 200px;
+  height: px;
+  height: auto;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f7fa;
+  color: #222;
+  line-height: 1.6;
+}
+
+/* ===== CONTAINER PADRÃO ===== */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 0;
+}
+
+/* ===== HEADER ===== */
+.site-header {
+  background-color: #003366;
+  padding: 1rem 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  height: 60px;
+}
+
+/* ===== MENU DE NAVEGAÇÃO ===== */
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.menu a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.menu a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #ffcc00;
+  transition: width 0.3s ease-in-out;
+}
+
+.menu a:hover::after,
+.menu a.active::after,
+.menu a[aria-current="page"]::after {
+  width: 100%;
+}
+
+.menu a:hover,
+.menu a.active {
+  color: #ffcc00;
+}
+
+/* ===== BANNER ===== */
+.banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 420px;
+  object-fit: cover;
+  border-bottom: 6px solid #003366;
+}
+
+/* ===== SEÇÕES ===== */
+section {
+  padding: 2.5rem 0;
+  border-bottom: 1px solid #ddd;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1.2rem;
+  color: #003366;
+  border-left: 5px solid #003366;
+  padding-left: 0.75rem;
+}
+
+/* ===== BOTÕES ===== */
+.btn {
+  display: inline-block;
+  background-color: #003366;
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  margin: 0.5rem 0.5rem 0 0;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background-color: #002244;
+  transform: translateY(-2px);
+}
+
+.btn.disabled,
+.btn[aria-disabled="true"] {
+  background-color: #999;
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* ===== LISTA DE BOTÕES ===== */
+.botoes,
+section ul {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ===== ADDRESS ===== */
+address {
+  font-style: normal;
+  line-height: 1.5;
+  color: #444;
+  margin-top: 0.5rem;
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+  background-color: #003366;
+  color: #fff;
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.875rem;
+  margin-top: 2rem;
+}
+
+/* ===== TIPOGRAFIA E AJUSTES ===== */
+p,
+small {
+  color: #555;
+}
+
+small {
+  font-size: 0.85rem;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 768px) {
+  .header-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .menu {
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    height: 48px;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  section {
+    padding: 2rem 0;
+  }
+}
+
+
+
+
